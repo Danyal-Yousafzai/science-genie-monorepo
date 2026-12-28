@@ -6,10 +6,9 @@ import { type ExperimentPlan } from "@/data/dummyResults";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { FlaskConical, AlertTriangle, RotateCcw } from "lucide-react";
+import { API_BASE_URL, API_ENDPOINTS } from "@/lib/api";
 
 type AppState = "idle" | "loading" | "results" | "error";
-
-const API_URL = "https://ai-scientist-backend.onrender.com/api/generate";
 
 const Index = () => {
   const [state, setState] = useState<AppState>("idle");
@@ -24,7 +23,7 @@ const Index = () => {
     setErrorMessage("");
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetch(API_ENDPOINTS.generate, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ hypothesis: h }),
@@ -138,7 +137,7 @@ const Index = () => {
               </Button>
             </div>
             <p className="mt-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              Check that the backend at ai-scientist-backend.onrender.com is reachable
+              Check that the backend at {API_BASE_URL} is reachable
             </p>
           </div>
         </section>

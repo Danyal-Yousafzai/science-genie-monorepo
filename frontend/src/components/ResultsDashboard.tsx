@@ -24,8 +24,9 @@ import {
   Loader2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { API_ENDPOINTS } from "@/lib/api";
 
-const REVIEW_URL = "https://ai-scientist-backend.onrender.com/api/review";
+const REVIEW_URL = API_ENDPOINTS.review;
 
 interface ResultsDashboardProps {
   plan: ExperimentPlan;

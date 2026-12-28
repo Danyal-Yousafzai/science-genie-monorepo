@@ -18,7 +18,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Set the required environment variables (e.g. in `backend/.env`):
+Copy `backend/.env.example` to `backend/.env` and set:
 
 - `TAVILY_API_KEY` — Tavily search API key
 - `GROQ_API_KEY` — Groq API key (used by `langchain-groq`)
@@ -37,10 +37,11 @@ npm install
 npm run dev
 ```
 
+Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_BASE_URL` (e.g. `http://localhost:8000`) to target your local backend. If unset, the frontend defaults to `https://ai-scientist-backend.onrender.com`.
+
 Available scripts: `dev`, `build`, `preview`, `lint`, `test`.
 
 ## Deployment Notes
 
-- Set your frontend host root directory to `frontend/`.
+- Set your frontend host root directory to `frontend/` and configure `VITE_API_BASE_URL` to your deployed backend URL.
 - Set your backend host root directory to `backend/`.
-- Note: `frontend/src/pages/Index.tsx` currently points to `https://ai-scientist-backend.onrender.com/api/generate`. Update that URL (or move it to a `VITE_` environment variable) when pointing at a different backend deployment or local server.
